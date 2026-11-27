@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3ea">
+  <meta name="description" content="Mai Ganon acompaña a personas y equipos a ordenar desafíos y desarrollar nuevas formas de liderar.">
+  <title>Mai Ganon · Hacer visible lo posible</title>
+  <style>
+:root {
+  --papel: #f7f3ea;
+  --tinta: #251c2d;
+  --ciruela: #472746;
+  --malva: #e5d9ef;
+  --rosa: #f0ad9c;
+  --lima: #e4e89a;
+  --linea: #a793a4;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 1rem/1.65 var(--sans);
+}
+main { flex: 1; }
+main > section[hidden] { display: none; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-family: var(--serif); font-weight: 400; line-height: .98; letter-spacing: -.055em; }
+h1 { font-size: clamp(3.25rem, 7.4vw, 8rem); }
+h2 { font-size: clamp(2.75rem, 5.65vw, 6.25rem); }
+h3 { font-size: clamp(1.13rem, 2vw, 1.38rem); line-height: 1.3; }
+em { font-weight: inherit; }
+h1 em, .about h2 em { color: var(--ciruela); }
+.shell { width: min(82rem, calc(100% - clamp(2rem, 10vw, 10rem))); margin-inline: auto; }
+.skip { position: absolute; top: .5rem; left: 1rem; z-index: 5; padding: .65rem 1rem; background: var(--papel); transform: translateY(-160%); }
+.skip:focus { transform: none; }
+.top, .footer { display: flex; justify-content: space-between; align-items: center; gap: .65rem 1.25rem; padding-block: 1.25rem; }
+.top { border-bottom: 1px solid var(--linea); }
+.brand { font-size: 1.55rem; letter-spacing: -.075em; line-height: 1; font-weight: 780; text-decoration: none; white-space: nowrap; }
+.brand span { font-weight: 460; }
+nav { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem clamp(.75rem, 3vw, 2.4rem); }
+nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-size: .94rem; font-weight: 620; }
+nav a:hover, .footer a:hover { text-decoration: underline; text-underline-offset: .25em; }
+nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .25em; }
+.nav-contact { border: 1px solid var(--ciruela); border-radius: 99px; padding-inline: 1rem; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.26fr) minmax(0, 1fr); gap: clamp(1.6rem, 5vw, 5rem); align-items: center; padding-block: clamp(3.2rem, 8vw, 8rem); }
+.eyebrow { margin-bottom: 1.3rem; font-size: .875rem; font-weight: 720; letter-spacing: .1em; text-transform: uppercase; }
+.intro { max-width: 38ch; font-size: clamp(1.1rem, 1.7vw, 1.4rem); }
+.hero .intro { margin-top: 1.6rem; }
+.button { display: inline-flex; align-items: center; min-height: 48px; margin-top: 1.65rem; padding: .7rem 1.35rem; border: 1px solid transparent; border-radius: 99px; background: var(--ciruela); color: var(--papel); font-weight: 650; text-decoration: none; }
+.button:hover { background: var(--tinta); text-decoration: underline; text-underline-offset: .25em; }
+.hero-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.4rem, 1vw, .85rem); margin: 0; }
+.hero-gallery img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .45rem; background: var(--malva); }
+.hero-gallery img:first-child { grid-column: 1 / -1; aspect-ratio: 2 / 1; border-radius: 1.5rem 1.5rem .45rem .45rem; }
+.hero-gallery figcaption { grid-column: 1 / -1; font-size: .875rem; }
+.section-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: clamp(1.5rem, 7vw, 7rem); }
+.leadership { background: var(--ciruela); color: var(--papel); }
+.leadership em { color: var(--malva); }
+.leadership .section-grid, .contact .section-grid, .about { padding-block: clamp(3.5rem, 8vw, 8rem); }
+.section-grid h3 + p, .section-grid p + p { margin-top: 1rem; }
+.section-grid > div > p { max-width: 56ch; }
+.about-intro { align-items: end; }
+.experience { margin: clamp(2rem, 5vw, 4rem) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(1.5rem, 7vw, 7rem); }
+.experience li { border-top: 1px solid var(--linea); padding-block: 1.25rem 1.5rem; }
+.experience p { margin-top: .4rem; max-width: 46ch; }
+.contact { background: var(--lima); }
+.contact h2 { font-size: clamp(2.7rem, 5.5vw, 5.85rem); }
+.contact .section-grid { align-items: center; }
+.footer { padding-block: 1.7rem; flex-wrap: wrap; }
+.footer > span { font-size: .875rem; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.65rem; }
+.contact-actions .button { margin: 0; }
+button.button { font: inherit; font-weight: 650; cursor: pointer; }
+.button-secondary { background: transparent; color: var(--ciruela); border-color: var(--ciruela); }
+.button-secondary:hover { background: var(--ciruela); color: var(--papel); }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--ciruela); outline-offset: 3px; }
+dialog { width: min(32rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); max-height: calc(100dvh - 2rem); overflow-y: auto; padding: clamp(1.25rem, 5vw, 2rem); border: 1px solid var(--linea); border-radius: 1rem; background: var(--papel); color: var(--tinta); }
+dialog::backdrop { background: rgb(37 28 45 / 65%); }
+dialog h2 { font-size: clamp(2rem, 6vw, 3rem); }
+dialog p { margin-block: .75rem; }
+.contact-form label { display: grid; gap: .25rem; margin-top: .8rem; font-weight: 600; }
+.contact-form input, .contact-form textarea { width: 100%; min-height: 44px; padding: .6rem; border: 1px solid var(--linea); border-radius: .35rem; background: white; color: var(--tinta); font: inherit; font-size: max(1rem, 16px); }
+.contact-form textarea { resize: vertical; }
+
+@media (max-width: 56rem) {
+  .hero, .section-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-gallery { width: min(100%, 34rem); }
+}
+@media (max-width: 34rem) {
+  .top { align-items: flex-start; flex-direction: column; }
+  .top nav { width: 100%; justify-content: space-between; }
+  .top nav a { overflow-wrap: anywhere; }
+  .hero { padding-block: clamp(2rem, 8vw, 3.2rem); }
+  h1 { font-size: clamp(2.5rem, 11vw, 3.75rem); }
+  h2, .contact h2 { font-size: clamp(2.2rem, 9vw, 3rem); }
+  h1, h2 { overflow-wrap: anywhere; }
+  .experience { grid-template-columns: minmax(0, 1fr); }
+  .contact-actions .button { width: 100%; justify-content: center; text-align: center; }
+}
+body:has(.hero:not([hidden])) .top,
+body:has(.hero:not([hidden])) .footer { padding-block: .55rem; }
+.hero {
+  gap: clamp(.85rem, 3vmin, 2.5rem);
+  padding-block: clamp(.85rem, 3dvh, 2.5rem);
+}
+.hero h1 { font-size: clamp(2.5rem, min(7.4vw, 13dvh), 7rem); }
+.hero .eyebrow { margin-bottom: .65rem; }
+.hero .intro { margin-top: .75rem; }
+.hero .button { margin-top: .85rem; }
+.hero-gallery img { height: min(15dvh, 10rem); aspect-ratio: auto; }
+.hero-gallery img:first-child { height: min(26dvh, 17rem); aspect-ratio: auto; }
+
+@media (max-width: 56rem) {
+  .hero-gallery { grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; }
+  .hero-gallery img, .hero-gallery img:first-child {
+    grid-column: auto;
+    height: clamp(3rem, 14vw, 7rem);
+    border-radius: .4rem;
+  }
+}
+@media (max-width: 34rem) {
+  .hero h1 { font-size: clamp(2.5rem, 10.5vw, 3.5rem); }
+  body:has(.hero:not([hidden])) .top { gap: .25rem; }
+  .hero .eyebrow { font-size: .75rem; }
+  .hero .intro { font-size: 1rem; line-height: 1.4; }
+}
+@media (orientation: landscape) and (max-height: 32rem) and (min-width: 32rem) {
+  body:has(.hero:not([hidden])) .top { flex-direction: row; align-items: center; }
+  body:has(.hero:not([hidden])) .top nav { width: auto; }
+  .hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); padding-block: .75rem; }
+  .hero h1 { font-size: clamp(2rem, 10dvh, 3rem); }
+  .hero .intro { font-size: 1rem; line-height: 1.4; }
+  .hero-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hero-gallery img { height: clamp(2.25rem, 13dvh, 4rem); }
+  .hero-gallery img:first-child { grid-column: 1 / -1; height: clamp(3.5rem, 24dvh, 7rem); }
+}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="shell top">
+    <a class="brand" href="#inicio" aria-label="Mai Ganon, inicio">mai<span> ganon</span></a>
+    <nav aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#liderazgo">Liderazgo</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a class="nav-contact" href="#contacto">Contacto</a>
+    </nav>
+  </header>
+  <main id="contenido">
+    <section class="shell hero" id="inicio" aria-labelledby="titulo">
+      <div class="hero-copy">
+        <p class="eyebrow">Estrategia · Liderazgo · Transformación</p>
+        <h1 id="titulo">Hacer visible<br> <em>lo posible.</em></h1>
+        <p class="intro">Soy Maia Ganon. Acompaño a personas y equipos a ordenar desafíos complejos, ver qué opciones tienen y dar el próximo paso.</p>
+        <a class="button" href="#liderazgo">Conocé cómo trabajo</a>
+      </div>
+      <figure class="hero-gallery">
+        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?fit=crop&amp;w=900&amp;q=78&amp;auto=format" alt="Personas reunidas alrededor de una mesa" decoding="async">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?fit=crop&amp;w=480&amp;q=78&amp;auto=format" alt="Equipo conversando durante una reunión" loading="lazy" decoding="async">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?fit=crop&amp;w=480&amp;q=78&amp;auto=format" alt="Personas colaborando en un espacio de trabajo" loading="lazy" decoding="async">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?fit=crop&amp;w=480&amp;q=78&amp;auto=format" alt="Material de trabajo sobre una mesa" loading="lazy" decoding="async">
+        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?fit=crop&amp;w=480&amp;q=78&amp;auto=format" alt="Grupo reunido en una sala de trabajo" loading="lazy" decoding="async">
+        <figcaption>Fotos ilustrativas</figcaption>
+      </figure>
+    </section>
+
+    <section class="leadership" id="liderazgo" aria-labelledby="titulo-liderazgo">
+      <div class="shell section-grid">
+        <div>
+          <p class="eyebrow">Cómo trabajo</p>
+          <h2 id="titulo-liderazgo">Liderazgos<br> <em>Posibles.</em></h2>
+        </div>
+        <div>
+          <h3>Aprender a liderar mientras liderás.</h3>
+          <p>Cuando empezás a conducir un equipo, cambia el trabajo. Aparecen decisiones que antes tomaba otra persona, conversaciones difíciles y objetivos que tenés que traducir en acciones para tu equipo.</p>
+          <p>Diseño charlas, talleres y programas para trabajar esos desafíos con situaciones reales y encontrar formas de liderar que puedas sostener en el tiempo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell about" id="sobre-mi" aria-labelledby="titulo-sobre-mi">
+      <div class="section-grid about-intro">
+        <div>
+          <p class="eyebrow">Sobre mí</p>
+          <h2 id="titulo-sobre-mi">Un recorrido<br> <em>entre equipos.</em></h2>
+        </div>
+        <p class="intro">Mi trabajo reúne la experiencia de enseñar, construir organizaciones y acompañar a quienes lideran equipos. Me interesa hacer mejores preguntas y ayudar a que lo conversado se traduzca en decisiones concretas.</p>
+      </div>
+      <ul class="experience">
+        <li><h3>meet&amp;build</h3><p>Co-creé un espacio de intercambio para quienes lideran PyMEs y quieren pensar los desafíos de sus empresas con otros líderes.</p></li>
+        <li><h3>Vamos a Zoomar</h3><p>Fundé y conduje una organización de impacto social, donde construí equipo y alianzas desde sus inicios.</p></li>
+        <li><h3>ORT</h3><p>Mi recorrido como docente en Escuelas Técnicas ORT forma parte de cómo pienso y diseño experiencias de aprendizaje.</p></li>
+        <li><h3>Pampa Energía</h3><p>Acompañé su programa de inducción para nuevos líderes con encuentros sobre liderazgo, comunicación y trabajo en equipo.</p></li>
+      </ul>
+    </section>
+
+    <section class="contact" id="contacto" aria-labelledby="titulo-contacto">
+      <div class="shell section-grid">
+        <h2 id="titulo-contacto">¿Qué desafío <em>tenés por delante?</em></h2>
+        <div>
+          <p>Si querés conversar sobre el desarrollo de líderes en tu equipo o explorar un proyecto en conjunto, escribime.</p>
+          <div class="contact-actions">
+            <a class="button" href="https://www.linkedin.com/in/maia-ganon-30099196/">Contactame en LinkedIn</a>
+            <button class="button button-secondary" type="button" id="abrir-conversacion" aria-haspopup="dialog">Abrir una conversación</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><a class="brand" href="#inicio">mai<span> ganon</span></a><span>Buenos Aires, Argentina</span></footer>
+  <dialog id="conversacion" aria-labelledby="titulo-conversacion">
+    <h2 id="titulo-conversacion">Abrir una conversación</h2>
+    <p>Completá el formulario para preparar un correo a Maia. Se abrirá un borrador en tu aplicación de correo.</p>
+    <form class="contact-form" id="formulario-contacto">
+      <label>Tu nombre <input name="nombre" autocomplete="name" maxlength="100" required autofocus></label>
+      <label>Tu correo <input type="email" name="correo" autocomplete="email" maxlength="254" required></label>
+      <label>Tu mensaje <textarea name="mensaje" rows="4" maxlength="1500" required></textarea></label>
+      <div class="contact-actions">
+        <button class="button" type="submit">Abrir borrador de correo</button>
+        <button class="button button-secondary" type="button" id="cerrar-conversacion">Cerrar</button>
+      </div>
+    </form>
+  </dialog>
+  <script>
+    const sections = Array.from(document.querySelectorAll('main > section'));
+    const navigation = document.querySelectorAll('nav a');
+    const skipLink = document.querySelector('.skip');
+    let activeSection;
+
+    function showSection(moveFocus) {
+      const nextSection = sections.find((section) => '#' + section.id === window.location.hash) || sections[0];
+      if (nextSection === activeSection) return;
+      sections.forEach((section) => { section.hidden = section !== nextSection; });
+      navigation.forEach((link) => {
+        if (link.hash === '#' + nextSection.id) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      activeSection = nextSection;
+      if (moveFocus) {
+        focusSectionHeading();
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function focusSectionHeading() {
+      const heading = document.getElementById(activeSection.getAttribute('aria-labelledby'));
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+
+    showSection(false);
+    window.addEventListener('hashchange', () => showSection(true));
+    skipLink.addEventListener('click', (event) => {
+      event.preventDefault();
+      focusSectionHeading();
+    });
+
+    const dialog = document.querySelector('#conversacion');
+    const form = document.querySelector('#formulario-contacto');
+    document.querySelector('#abrir-conversacion').addEventListener('click', () => dialog.showModal());
+    document.querySelector('#cerrar-conversacion').addEventListener('click', () => dialog.close());
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const fields = new FormData(form);
+      const subject = encodeURIComponent('Consulta desde tu web');
+      const body = encodeURIComponent([
+        'Nombre: ' + fields.get('nombre').trim(),
+        'Correo: ' + fields.get('correo').trim(),
+        '',
+        fields.get('mensaje').trim()
+      ].join('\r\n'));
+      window.location.href = 'mailto:maiaganon@gmail.com?subject=' + subject + '&body=' + body;
+    });
+  </script>
+</body>
+</html>
